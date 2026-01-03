@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Translator | Futuristic Accessibility</title>
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #050505;
+            --card-bg: rgba(26, 26, 26, 0.7);
+            --text-color: #E0E0E0;
+            --accent-cyan: #00E5FF;
+            --accent-purple: #D500F9;
+            --neon-glow: 0 0 15px rgba(0, 229, 255, 0.5);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        /* Animated Background */
+        .grid-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 229, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90px, rgba(0, 229, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            z-index: -1;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            from { background-position: 0 0; }
+            to { background-position: 0 50px; }
+        }
+
+        /* Header & Hero */
+        header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid var(--accent-cyan);
+        }
+
+        .header-logo {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.8rem;
+            color: var(--accent-cyan);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .hero {
+            height: 35vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to bottom, rgba(5, 5, 5, 0.2), var(--bg-color)), 
+                        url('https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&q=80&w=1600') center/cover;
+            background-attachment: fixed;
+        }
+
+        .hero h1 {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 3rem;
+            color: var(--accent-cyan);
+            text-shadow: var(--neon-glow);
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1000px;
+            margin: -50px auto 50px;
+            padding: 20px;
+        }
+
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Control Bar */
+        .control-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        select {
+            background: #111;
+            color: white;
+            border: 1px solid var(--accent-cyan);
+            padding: 12px 20px;
+            border-radius: 8px;
+            flex: 1;
+            min-width: 150px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .swap-btn {
+            background: transparent;
+            border: 1px solid var(--accent-purple);
+            color: var(--accent-purple);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .swap-btn:hover {
+            background: var(--accent-purple);
+            color: white;
+            box-shadow: 0 0 15px var(--accent-purple);
+        }
+
+        /* Text Areas */
+        .translator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .translator-grid { grid-template-columns: 1fr; }
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 280px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            color: white;
+            font-size: 1.1rem;
+            resize: none;
+            outline: none;
+            transition: border 0.3s;
+        }
+
+        textarea:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        /* Action Buttons */
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        .btn-primary { background: var(--accent-cyan); color: #000; }
+        .btn-secondary { background: #333; color: white; }
+        .btn-accent { background: var(--accent-purple); color: white; }
+        
+        .btn:hover { transform: translateY(-2px); filter: brightness(1.2); }
+        .btn:active { transform: translateY(0); }
+
+        /* File Upload Hidden */
+        #fileInput { display: none; }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.9rem;
+            opacity: 0.6;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Screen Reader Friendly Utility */
+        .sr-only {
+            position: absolute;
+            width: 1px; height: 1px;
+            padding: 0; margin: -1px;
+            overflow: hidden; clip: rect(0,0,0,0);
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="grid-bg"></div>
+
+    <header>
+        <div class="header-logo" role="banner">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/>
+                <path d="M12 6v6l4 2"/>
+            </svg>
+            AI Translator
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>AI TRANSLATOR</h1>
+        <p>Effortlessly translate any text across languages using advanced artificial intelligence.</p>
+    </section>
+
+    <main class="container">
+        <div class="glass-card">
+            
+            <!-- Language Controls -->
+            <div class="control-bar">
+                <label for="sourceLang" class="sr-only">Source Language</label>
+                <select id="sourceLang" aria-label="Select source language">
+                    <option value="auto">Auto Detect</option>
+                </select>
+
+                <button class="swap-btn" id="swapBtn" title="Swap Languages" aria-label="Swap source and target languages">
+                    <i class="fas fa-exchange-alt"></i>
+                </button>
+
+                <label for="targetLang" class="sr-only">Target Language</label>
+                <select id="targetLang" aria-label="Select target language"></select>
+            </div>
+
+            <!-- Editor Area -->
+            <div class="translator-grid">
+                <div class="input-group">
+                    <textarea id="sourceText" placeholder="Enter text..." aria-label="Source text input"></textarea>
+                    <div class="button-row">
+                        <button class="btn btn-secondary" onclick="startVoiceTyping()" aria-label="Start voice typing">
+                            <i class="fas fa-microphone"></i> Voice
+                        </button>
+                        <button class="btn btn-secondary" onclick="triggerFileUpload()" aria-label="Upload text file">
+                            <i class="fas fa-file-upload"></i> File
+                        </button>
+                        <input type="file" id="fileInput" accept=".txt">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <textarea id="targetText" readonly placeholder="Translation will appear here..." aria-label="Translated text output"></textarea>
+                    <div class="button-row">
+                        <button class="btn btn-accent" id="listenBtn" onclick="playTranslation()" aria-label="Play translation">
+                            <i class="fas fa-volume-up"></i> Listen
+                        </button>
+                        <button class="btn btn-secondary" onclick="copyTranslation()" aria-label="Copy translation">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Action Buttons -->
+            <div class="button-row" style="margin-top: 30px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 25px;">
+                <button class="btn btn-primary" style="padding: 15px 40px;" onclick="handleTranslation()" aria-label="Translate now">
+                    <i class="fas fa-magic"></i> Translate
+                </button>
+                <button class="btn btn-secondary" onclick="clearAll()" aria-label="Clear all text">
+                    <i class="fas fa-trash-alt"></i> Clear
+                </button>
+                <button class="btn btn-secondary" onclick="shareTranslation()" aria-label="Share translation">
+                    <i class="fas fa-share-alt"></i> Share
+                </button>
+                <button class="btn btn-secondary" onclick="downloadTranslation()" aria-label="Download as text file">
+                    <i class="fas fa-download"></i> Download
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        &copy; 2026 AI Translator. Engineered for Accessibility.
+    </footer>
+
+    <script>
+        const sourceText = document.getElementById('sourceText');
+        const targetText = document.getElementById('targetText');
+        const sourceLang = document.getElementById('sourceLang');
+        const targetLang = document.getElementById('targetLang');
+        const fileInput = document.getElementById('fileInput');
+
+        // 1. Language Data & Priority Sorting
+        const languages = {
+            "bn": "Bengali", "hi": "Hindi", "en": "English", "ur": "Urdu",
+            "af": "Afrikaans", "sq": "Albanian", "am": "Amharic", "ar": "Arabic", 
+            "hy": "Armenian", "az": "Azerbaijani", "eu": "Basque", "be": "Belarusian", 
+            "bs": "Bosnian", "bg": "Bulgarian", "ca": "Catalan", "zh": "Chinese", 
+            "hr": "Croatian", "cs": "Czech", "da": "Danish", "nl": "Dutch", 
+            "eo": "Esperanto", "et": "Estonian", "tl": "Filipino", "fi": "Finnish", 
+            "fr": "French", "gl": "Galician", "ka": "Georgian", "de": "German", 
+            "el": "Greek", "gu": "Gujarati", "ht": "Haitian Creole", "iw": "Hebrew", 
+            "hu": "Hungarian", "is": "Icelandic", "id": "Indonesian", "ga": "Irish", 
+            "it": "Italian", "ja": "Japanese", "jw": "Javanese", "kn": "Kannada", 
+            "kk": "Kazakh", "km": "Khmer", "ko": "Korean", "ku": "Kurdish", 
+            "ky": "Kyrgyz", "lo": "Lao", "la": "Latin", "lv": "Latvian", 
+            "lt": "Lithuanian", "mk": "Macedonian", "ms": "Malay", "ml": "Malayalam", 
+            "mt": "Maltese", "mi": "Maori", "mr": "Marathi", "mn": "Mongolian", 
+            "ne": "Nepali", "no": "Norwegian", "fa": "Persian", "pl": "Polish", 
+            "pt": "Portuguese", "pa": "Punjabi", "ro": "Romanian", "ru": "Russian", 
+            "sr": "Serbian", "st": "Sesotho", "si": "Sinhala", "sk": "Slovak", 
+            "sl": "Slovenian", "es": "Spanish", "su": "Sundanese", "sw": "Swahili", 
+            "sv": "Swedish", "tg": "Tajik", "ta": "Tamil", "te": "Telugu", 
+            "th": "Thai", "tr": "Turkish", "uk": "Ukrainian", "uz": "Uzbek", 
+            "vi": "Vietnamese", "cy": "Welsh", "xh": "Xhosa", "yi": "Yiddish", "zu": "Zulu"
+        };
+
+        function populateLanguages() {
+            const priorityKeys = ['bn', 'hi', 'en', 'ur'];
+            const otherKeys = Object.keys(languages)
+                .filter(k => !priorityKeys.includes(k))
+                .sort((a, b) => languages[a].localeCompare(languages[b]));
+
+            const finalOrder = [...priorityKeys, ...otherKeys];
+
+            finalOrder.forEach(key => {
+                const opt1 = new Option(languages[key], key);
+                const opt2 = new Option(languages[key], key);
+                sourceLang.add(opt1);
+                targetLang.add(opt2);
+            });
+            targetLang.value = 'en'; // Default target
+        }
+
+        // 2. Google Text-to-Speech Status Feedback
+        function announce(text) {
+            const msg = new SpeechSynthesisUtterance();
+            msg.text = text;
+            msg.lang = 'en-US';
+            msg.rate = 1;
+            window.speechSynthesis.speak(msg);
+        }
+
+        // 3. Translation Logic
+        async function handleTranslation() {
+            const text = sourceText.value.trim();
+            if (!text) {
+                announce("Please enter text to translate");
+                return;
+            }
+
+            announce("Processing translation, please wait");
+            
+            const sL = sourceLang.value;
+            const tL = targetLang.value;
+            const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sL}&tl=${tL}&dt=t&q=${encodeURIComponent(text)}`;
+
+            try {
+                const response = await fetch(url);
+                const data = await response.json();
+                
+                // CRITICAL FIX: Join all text segments
+                const fullTranslation = data[0].map(segment => segment[0]).join('');
+                
+                targetText.value = fullTranslation;
+                announce("Translation finished successfully");
+            } catch (error) {
+                targetText.value = "Network Error. Please try again.";
+                announce("Error. Translation failed.");
+            }
+        }
+
+        // 4. Voice Typing (Speech to Text)
+        function startVoiceTyping() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                announce("Voice typing not supported in this browser");
+                return;
+            }
+            const recognition = new SpeechRecognition();
+            recognition.lang = sourceLang.value === 'auto' ? 'en-US' : sourceLang.value;
+            
+            announce("Voice typing active. Speak now.");
+            
+            recognition.onresult = (event) => {
+                const transcript = event.results[0][0].transcript;
+                sourceText.value = transcript;
+                announce("Voice input captured");
+            };
+            recognition.onerror = () => announce("Voice typing failed");
+            recognition.start();
+        }
+
+        // 5. File Management
+        function triggerFileUpload() { fileInput.click(); }
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                sourceText.value = e.target.result;
+                announce("File uploaded and read successfully");
+            };
+            reader.readAsText(file);
+        });
+
+        // 6. Action Handlers
+        function clearAll() {
+            sourceText.value = "";
+            targetText.value = "";
+            announce("All text cleared");
+        }
+
+        function copyTranslation() {
+            if (!targetText.value) { announce("Nothing to copy"); return; }
+            navigator.clipboard.writeText(targetText.value);
+            announce("Text copied to clipboard");
+        }
+
+        function playTranslation() {
+            const text = targetText.value;
+            if (!text) { announce("No translation to play"); return; }
+            
+            const msg = new SpeechSynthesisUtterance();
+            msg.text = text;
+            msg.lang = targetLang.value; // Play in the target language
+            window.speechSynthesis.speak(msg);
+        }
+
+        function downloadTranslation() {
+            if (!targetText.value) { announce("Nothing to download"); return; }
+            const blob = new Blob([targetText.value], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = "translated_text.txt";
+            a.click();
+            announce("Download started");
+        }
+
+        function shareTranslation() {
+            if (navigator.share && targetText.value) {
+                navigator.share({
+                    title: 'AI Translation',
+                    text: targetText.value
+                }).then(() => announce("Shared successfully"))
+                  .catch(() => announce("Sharing cancelled"));
+            } else {
+                announce("Sharing not supported on this device");
+            }
+        }
+
+        // Swap Languages
+        document.getElementById('swapBtn').addEventListener('click', () => {
+            if(sourceLang.value === 'auto') {
+                announce("Cannot swap Auto Detect");
+                return;
+            }
+            const tempLang = sourceLang.value;
+            sourceLang.value = targetLang.value;
+            targetLang.value = tempLang;
+
+            const tempText = sourceText.value;
+            sourceText.value = targetText.value;
+            targetText.value = tempText;
+            announce("Languages swapped");
+        });
+
+        // Init
+        window.onload = populateLanguages;
+    </script>
+</body>
+</html>
